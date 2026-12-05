@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Investment - Fintera</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select,
+        textarea {
+
+            padding: 11px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button,
+        .cancel {
+
+            padding: 12px 20px;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            text-decoration: none;
+        }
+
+        button {
+
+            border: none;
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+        .cancel {
+
+            background: #e5e7eb;
+
+            color: #111827;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 650px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Edit Investment</h1>
+
+            <p class="subtitle">
+                Update the details of your investment.
+            </p>
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Investment Name
+                        </label>
+
+                        <input type="text" name="name" value="{{ investment.get('Name', '') }}" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Asset Type
+                        </label>
+
+                        <select name="asset_type" required>
+
+                            {% set current_type =
+                            investment.get('AssetType', '') %}
+
+                            <option value="Equity" {% if current_type=='Equity' %} selected {% endif %}>
+                                Equity
+                            </option>
+
+                            <option value="Mutual Fund" {% if current_type=='Mutual Fund' %} selected {% endif %}>
+                                Mutual Fund
+                            </option>
+
+                            <option value="ETF" {% if current_type=='ETF' %} selected {% endif %}>
+                                ETF
+                            </option>
+
+                            <option value="Debt" {% if current_type=='Debt' %} selected {% endif %}>
+                                Debt
+                            </option>
+
+                            <option value="Gold" {% if current_type=='Gold' %} selected {% endif %}>
+                                Gold
+                            </option>
+
+                            <option value="Crypto" {% if current_type=='Crypto' %} selected {% endif %}>
+                                Crypto
+                            </option>
+
+                            <option value="Other" {% if current_type=='Other' %} selected {% endif %}>
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+                    <div class="form-group full" id="mutualFundSearchGroup" style="display: none;">
+
+                        <label>
+                            Search Mutual Fund
+                        </label>
+
+                        <input type="text" id="fundSearchInput" placeholder="Search mutual fund..." autocomplete="off">
+
+                        <input type="hidden" name="scheme_code" id="schemeCodeInput"
+                            value="{{ investment.get('SchemeCode', '') }}">
+
+                        <div id="searchStatus" style="margin-top: 6px;
+                color: #6b7280;
+                font-size: 14px;">
+                        </div>
+
+                        <div id="searchResults" style="margin-top: 8px;">
+                        </div>
+
+                        <div id="selectedFund" style="display: none;
+                margin-top: 10px;
+                padding: 10px;
+                border-radius: 8px;
+                background: #f3f4f6;
+                font-size: 14px;">
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Invested Amount (₹)
+                        </label>
+
+                        <input type="number" name="amount" min="0" step="0.01" value="{{ investment.get('Amount', 0) }}"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group" id="currentValueGroup">
+
+                        <label>
+                            Current Value (₹)
+                        </label>
+
+                        <input type="number" name="current_value" id="currentValueInput" min="0" step="0.01"
+                            value="{{ investment.get('CurrentValue', 0) }}">
+
+                        <small id="currentValueHelp" style="margin-top: 6px; color: #6b7280;">
+                            Enter the current value manually for this asset.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Purchase Date
+                        </label>
+
+                        <input type="date" name="purchase_date" value="{{ investment.get('PurchaseDate', '') }}"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Notes
+                        </label>
+
+                        <textarea name="notes">{{ investment.get('Notes', '') }}</textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button type="submit">
+                        Save Changes
+                    </button>
+
+                    <a href="{{ url_for('investments') }}" class="cancel">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+    <script>
+
+        const assetTypeSelect =
+            document.querySelector('select[name="asset_type"]');
+
+        const mutualFundSearchGroup =
+            document.getElementById("mutualFundSearchGroup");
+
+        const fundSearchInput =
+            document.getElementById("fundSearchInput");
+
+        const schemeCodeInput =
+            document.getElementById("schemeCodeInput");
+
+        const searchResults =
+            document.getElementById("searchResults");
+
+        const searchStatus =
+            document.getElementById("searchStatus");
+
+        const selectedFund =
+            document.getElementById("selectedFund");
+
+        const currentValueGroup =
+            document.getElementById("currentValueGroup");
+
+        const currentValueInput =
+            document.getElementById("currentValueInput");
+
+
+        // --------------------------------------
+        // SHOW / HIDE MUTUAL FUND SECTION
+        // --------------------------------------
+
+        function updateAssetTypeUI() {
+
+            if (assetTypeSelect.value === "Mutual Fund") {
+
+                mutualFundSearchGroup.style.display = "flex";
+
+                currentValueGroup.style.display = "none";
+
+                currentValueInput.required = false;
+
+            } else {
+
+                mutualFundSearchGroup.style.display = "none";
+
+                currentValueGroup.style.display = "flex";
+
+                currentValueInput.required = true;
+            }
+        }
+
+
+        // Run when page loads
+        updateAssetTypeUI();
+
+
+        // Run when asset type changes
+        assetTypeSelect.addEventListener(
+            "change",
+            updateAssetTypeUI
+        );
+
+
+        // --------------------------------------
+        // MUTUAL FUND SEARCH
+        // --------------------------------------
+
+        let searchTimer = null;
+
+        fundSearchInput.addEventListener(
+            "input",
+            function () {
+
+                clearTimeout(searchTimer);
+
+                const query = this.value.trim();
+
+                searchResults.innerHTML = "";
+                searchStatus.textContent = "";
+
+                if (query.length < 2) {
+                    return;
+                }
+
+                searchStatus.textContent =
+                    "Searching...";
+
+                searchTimer = setTimeout(
+                    async function () {
+
+                        try {
+
+                            const response =
+                                await fetch(
+                                    `/api/mutual-funds/search?q=${encodeURIComponent(query)}`
+                                );
+
+                            const funds =
+                                await response.json();
+
+                            searchResults.innerHTML = "";
+
+                            if (!funds.length) {
+
+                                searchStatus.textContent =
+                                    "No mutual funds found.";
+
+                                return;
+                            }
+
+                            searchStatus.textContent =
+                                `${funds.length} result(s) found.`;
+
+                            funds.forEach(function (fund) {
+
+                                const button =
+                                    document.createElement("button");
+
+                                button.type = "button";
+
+                                button.style.display = "block";
+                                button.style.width = "100%";
+                                button.style.textAlign = "left";
+                                button.style.padding = "10px";
+                                button.style.marginTop = "5px";
+                                button.style.border =
+                                    "1px solid #d1d5db";
+                                button.style.borderRadius = "8px";
+                                button.style.background = "white";
+                                button.style.color = "#111827";
+                                button.style.cursor = "pointer";
+
+                                button.textContent =
+                                    `${fund.scheme_name} (${fund.scheme_code})`;
+
+                                button.addEventListener(
+                                    "click",
+                                    function () {
+
+                                        fundSearchInput.value =
+                                            fund.scheme_name;
+
+                                        schemeCodeInput.value =
+                                            fund.scheme_code;
+
+                                        selectedFund.style.display =
+                                            "block";
+
+                                        selectedFund.textContent =
+                                            `Selected: ${fund.scheme_name} | Scheme Code: ${fund.scheme_code}`;
+
+                                        searchResults.innerHTML = "";
+
+                                        searchStatus.textContent =
+                                            "Mutual fund selected.";
+
+                                    }
+                                );
+
+                                searchResults.appendChild(button);
+
+                            });
+
+                        } catch (error) {
+
+                            console.error(error);
+
+                            searchStatus.textContent =
+                                "Unable to search mutual funds.";
+
+                        }
+
+                    },
+                    400
+                );
+            }
+        );
+
+
+        // --------------------------------------
+        // SHOW EXISTING SCHEME
+        // --------------------------------------
+
+        const existingSchemeCode =
+            schemeCodeInput.value.trim();
+
+        if (
+            assetTypeSelect.value === "Mutual Fund" &&
+            existingSchemeCode
+        ) {
+
+            selectedFund.style.display = "block";
+
+            selectedFund.textContent =
+                `Current Scheme Code: ${existingSchemeCode}`;
+
+        }
+
+    </script>
+</body>
+
+</html>

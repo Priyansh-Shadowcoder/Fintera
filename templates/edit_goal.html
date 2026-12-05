@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Fintera | Edit Goal</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark dashboard-navbar">
+
+    <div class="container-fluid px-4">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="{{ url_for('ui') }}"
+        >
+            FINTERA
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#editGoalNavbar"
+        >
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="editGoalNavbar"
+        >
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('ui') }}"
+                    >
+                        Dashboard
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('goals') }}"
+                    >
+                        Goals
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('budget') }}"
+                    >
+                        Budget
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6">
+
+
+            <div class="dashboard-panel">
+
+
+                <div class="mb-4">
+
+                    <p class="dashboard-label mb-1">
+                        FINANCIAL PLANNING
+                    </p>
+
+                    <h1 class="fw-bold">
+                        Edit Goal
+                    </h1>
+
+                    <p class="text-muted">
+                        Update your financial goal details.
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     EDIT FORM
+                ================================================== -->
+
+                <form method="POST">
+
+
+                    <!-- GOAL NAME -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Goal Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control"
+                            value="{{ name }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- TARGET AMOUNT -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Target Amount
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                ₹
+                            </span>
+
+                            <input
+                                type="number"
+                                name="target_amount"
+                                class="form-control"
+                                min="1"
+                                step="0.01"
+                                value="{{ target_amount }}"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SAVED AMOUNT -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Already Saved
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                ₹
+                            </span>
+
+                            <input
+                                type="number"
+                                name="saved_amount"
+                                class="form-control"
+                                min="0"
+                                step="0.01"
+                                value="{{ saved_amount }}"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TARGET DATE -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+                            Target Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="target_date"
+                            class="form-control"
+                            value="{{ target_date }}"
+                        >
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary flex-grow-1"
+                        >
+
+                            <i class="bi bi-check-circle"></i>
+
+                            Save Changes
+
+                        </button>
+
+
+                        <a
+                            href="{{ url_for('goals') }}"
+                            class="btn btn-outline-secondary"
+                        >
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

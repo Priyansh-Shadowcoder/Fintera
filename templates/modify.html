@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fintera</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body
+    style="background-image: url('{{ url_for('static', filename='Background.jpg') }}'); background-repeat: no-repeat; background-size: cover; background-position: center;"
+    link="#800080" alink="#00FFFF" vlink="#FF0000" topmargin="25" leftmargin="17">
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">YOUR PERSONAL PAGE !!</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/ui">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/mod">Modify</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/feedback">Feedback</a>
+                    </li>
+                </ul>
+                <ul class="nav justify-content-end">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <font size=5>
+        <article>
+            <header style="display: flex; align-items: center; justify-content: center;">
+                <img src="{{url_for('static', filename='logo.png')}}" height="165" width="165" alt="App Logo"
+                    style="margin-right: 20px;">
+                <b>
+                    <h1 style=" font-size: 90px; margin: 0;">FINTERA</h1>
+                </b>
+            </header>
+
+            <hr>
+        </article>
+        <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{{url_for('static', filename='What-is-Finance.jpg')}}" height="600" width="800"
+                        class="d-block w-100" alt="Your own complete designed page">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{url_for('static', filename='grow.jpg')}}" height="600" width="800" class="d-block w-100"
+                        alt="Grow with GREATEST OF ALL TIME">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{url_for('static', filename='unnamed.jpg')}}" height="600" width="800"
+                        class="d-block w-100" alt="SINGLE POINT FOR EACH OF YOUR NEED">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <marquee style="color: #00FFFF;" bgcolor=#151B54 hspace=10 vspace=2>💰 Fintera: A new age of Financial
+            Management.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🚀An
+            Intelligent Personal Finance Management application that does the boring work for you so that you can relax.
+        </marquee>
+        <div style="display: flex; justify-content: space-evenly; padding: 10px 0;">
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/mod">Modify Transaction</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/analysis">Personalised Analysis</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/summary">Summary</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/addfunds">Add Funds</a>
+                </li>
+            </ul>
+
+
+
+        </div>
+        <div class='container'>
+            <div class='container'>
+                <form method="POST" action="/mod">
+                    <div class="mb-3">
+                        <select class="form-select" name="category" aria-label="Transaction Category">
+                            <option selected>Open this select menu</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Health">Health</option>
+                            
+                            <option value="Other">Other</option>
+                        </select>
+                        <label for="exampleInputEmail1" class="form-label">Amount</label>
+                        <input type="amount" class="form-control" name="amount" id="exampleInputEmail1"
+                            aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Description</label>
+                        <input type="text" class="form-control" name="desc" id="exampleInputPassword1">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">DATE OF TRANSACTION</label>
+                        <input type="date" class="form-control" name="date" id="exampleInputPassword1" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                        <label class="form-check-label" for="exampleCheck1">Confirm to add</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" href="/modify">Submit</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="alert alert-primary" role="alert" style="width: 400px; text-align: center; margin: 20px auto;">
+            <h4>Total Spending: ₹{{ totalspending }}</h4>
+        </div>
+        <h2>YOUR PREVIOUS PROCEEDINGS</h2>
+        <!-- ==========================================================
+     TRANSACTION SEARCH & FILTER
+     ========================================================== -->
+
+        <div class="container my-3">
+
+            <div class="card shadow-sm p-4">
+
+                <h4 class="mb-3">
+                    🔎 Search & Filter Transactions
+                </h4>
+
+                <div class="row g-3">
+
+                    <!-- Search -->
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Search
+                        </label>
+
+                        <input type="text" id="transactionSearch" class="form-control"
+                            placeholder="Search description...">
+
+                    </div>
+
+
+                    <!-- Category -->
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            Category
+                        </label>
+
+                        <select id="categoryFilter" class="form-select">
+
+                            <option value="">All Categories</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Minimum Amount -->
+                    <div class="col-md-2">
+
+                        <label class="form-label">
+                            Min Amount
+                        </label>
+
+                        <input type="number" id="minAmount" class="form-control" placeholder="₹0">
+
+                    </div>
+
+
+                    <!-- Maximum Amount -->
+                    <div class="col-md-2">
+
+                        <label class="form-label">
+                            Max Amount
+                        </label>
+
+                        <input type="number" id="maxAmount" class="form-control" placeholder="₹∞">
+
+                    </div>
+                    <!-- From Date -->
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            From Date
+                        </label>
+
+                        <input type="date" id="fromDate" class="form-control">
+
+                    </div>
+
+
+                    <!-- To Date -->
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            To Date
+                        </label>
+
+                        <input type="date" id="toDate" class="form-control">
+
+                    </div>
+
+
+                    <!-- Clear -->
+                    <div class="col-md-1 d-flex align-items-end">
+
+                        <button type="button" class="btn btn-secondary w-100" onclick="clearTransactionFilters()">
+                            ✕
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Result counter -->
+
+                <div class="mt-3">
+
+                    <span class="badge bg-primary" id="transactionCount">
+                        Showing all transactions
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="container my-3">
+            <table class="table" id="transactionTable">
+                <thead>
+                    <tr>
+                        <th scope="col">Sno</th>
+                        <th scope="col">category</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Discription</th>
+
+                        <th scope="col">Date and Time Edited</th>
+                        <th scope="col">Actions</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mod_add in alltransc %}
+                    <tr>
+
+                        <th scope="row">{{loop.index}}</th>
+
+                        <td>{{mod_add.Category}}</td>
+
+                        <td>{{mod_add.Amount}}</td>
+
+                        <td>{{mod_add.Desc}}</td>
+
+                        <td>{{mod_add.TransactionDate}}</td>
+
+                        <td>
+
+                            <a href="{{ url_for('edit_transaction', transaction_id=mod_add.sno2) }}"
+                                class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                action="{{ url_for('delete_transaction', transaction_id=mod_add.sno2) }}"
+                                style="display:inline;">
+
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete this transaction?');">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+
+
+
+
+        <br></br>
+        <div style="text-align: center;">
+            <h3>Spending by Category</h3>
+        </div>
+
+        <div style="width: 400px; height: 400px; margin: 0 auto">
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <script>
+            var ctx_pie = document.getElementById('pieChart').getContext('2d');
+            var myPieChart = new Chart(ctx_pie, {
+                type: 'pie',
+                data: {
+                    labels: {{ labels3 | safe }},
+            datasets: [{
+                label: 'Spending by Category',
+                data: {{ values3 | safe }},
+                backgroundColor: [
+                'rgba(255, 99, 132, 0.7)',
+                'rgba(54, 162, 235, 0.7)',
+                'rgba(255, 206, 86, 0.7)',
+                'rgba(75, 192, 192, 0.7)',
+                'rgba(153, 102, 255, 0.7)',
+                'rgba(255, 159, 64, 0.7)',
+                'rgba(199, 199, 199, 0.7)'
+            ],
+                borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)',
+                'rgba(199, 199, 199, 1)'
+            ],
+                borderWidth: 1
+            }]
+        },
+            options: {
+                responsive: true,
+                    maintainAspectRatio: false
+            }
+    });
+        </script>
+
+        <b>
+            <h2>"What in the world?"</h2>
+        </b>
+        <p>✨Fintera is a modern, full-featured personal financial management application designed to help users take
+            control of their money. From tracking daily expenses to visualizing long-term budgeting goals, Fintera
+            provides the insights needed to make smart financial decisions. Our focus is on a clean, intuitive user
+            experience paired with powerful, real-time data analysis.</p>
+        <br></br>
+        <b>
+            <br></br><br></br>
+            <h4 style="font-size: 35px;"> A Word of HONOUR </h4>
+            <h5>Latest feedback from our users</h5>
+            <ul type=disc>
+                <li>Matthew_2007</li>
+                <dl>
+                    <dt>Review </dt>
+                    <dd>Best Finance Management app to exist for human kind. I ended up saving thrice the usual and was
+                        able
+                        to navigate my money where it was actually more required.</dd>
+                </dl>
+                <li>2003_Connor</li>
+                <dl>
+                    <dt>Review </dt>
+                    <dd>After I used this app I couldn't bear to spend a single penny casually. The brutally honest
+                        summary
+                        adds to your guilt and greatly motivates you. </dd>
+                </dl>
+                <li>Tracking finances</li>
+                <dl>
+                    <dt>Review </dt>
+                    <dd>Best app to track your finances, reach your goals and make better use of your time.</dd>
+                </dl>
+            </ul>
+            <br></br>
+            <br></br>
+            <b>
+                <footer>For any issues mail us at:
+                    <a href="mailto:assignment@gmail.com">finteraissues@gmail.com</a>
+            </b>
+        </b>
+        <div class="profile-card">
+
+            <img src="/static/profile.jpeg" alt="Priyansh Singh" class="profile-image">
+
+            <div class="profile-info">
+                <h3 class="profile-name">Priyansh Singh</h3>
+                <p class="profile-title">Developer</p>
+                <p class="profile-message">
+                    Welcome to the world where you can connect to your innerself and get to know the truth where your
+                    money disappears!!
+                    A platform where you dont ignore the floccinaucinihilipilification("the habit of estimating
+                    something as worthless") of money just like you ignored floccinaucinihilipilification!!!
+
+                </p>
+            </div>
+            <script>
+
+                function filterTransactions() {
+
+                    const search =
+                        document.getElementById("transactionSearch")
+                            .value
+                            .toLowerCase()
+                            .trim();
+
+                    const category =
+                        document.getElementById("categoryFilter")
+                            .value
+                            .toLowerCase();
+
+                    const minAmount =
+                        parseFloat(
+                            document.getElementById("minAmount").value
+                        ) || 0;
+
+                    const maxInput =
+                        document.getElementById("maxAmount").value;
+
+                    const maxAmount =
+                        maxInput === ""
+                            ? Infinity
+                            : parseFloat(maxInput);
+
+
+                    const fromDate =
+                        document.getElementById("fromDate").value;
+
+                    const toDate =
+                        document.getElementById("toDate").value;
+
+
+                    const table =
+                        document.getElementById("transactionTable");
+
+                    const rows =
+                        table.querySelectorAll("tbody tr");
+
+
+                    let visibleCount = 0;
+
+
+                    rows.forEach(function (row) {
+
+                        const cells =
+                            row.querySelectorAll("td");
+
+
+                        if (cells.length < 4) {
+                            return;
+                        }
+
+
+                        // Column positions
+                        // 0 = Category
+                        // 1 = Amount
+                        // 2 = Description
+                        // 3 = Date
+
+                        const rowCategory =
+                            cells[0].textContent
+                                .toLowerCase()
+                                .trim();
+
+
+                        const rowAmount =
+                            parseFloat(
+                                cells[1].textContent
+                                    .replace(/[₹,\s]/g, "")
+                            ) || 0;
+
+
+                        const rowDescription =
+                            cells[2].textContent
+                                .toLowerCase()
+                                .trim();
+
+
+                        const rowDate =
+                            cells[3].textContent
+                                .trim();
+
+
+                        // Search filter
+
+                        const matchesSearch =
+                            rowDescription.includes(search) ||
+                            rowCategory.includes(search);
+
+
+                        // Category filter
+
+                        const matchesCategory =
+                            category === "" ||
+                            rowCategory === category;
+
+
+                        // Amount filters
+
+                        const matchesMin =
+                            rowAmount >= minAmount;
+
+                        const matchesMax =
+                            rowAmount <= maxAmount;
+
+
+                        // Date filters
+
+                        const matchesFromDate =
+                            fromDate === "" ||
+                            rowDate >= fromDate;
+
+                        const matchesToDate =
+                            toDate === "" ||
+                            rowDate <= toDate;
+
+
+                        // Final result
+
+                        const shouldShow =
+                            matchesSearch &&
+                            matchesCategory &&
+                            matchesMin &&
+                            matchesMax &&
+                            matchesFromDate &&
+                            matchesToDate;
+
+
+                        row.style.display =
+                            shouldShow ? "" : "none";
+
+
+                        if (shouldShow) {
+                            visibleCount++;
+                        }
+
+                    });
+
+
+                    document.getElementById("transactionCount")
+                        .textContent =
+                        "Showing " +
+                        visibleCount +
+                        " transaction(s)";
+                }
+
+
+                function clearTransactionFilters() {
+
+                    document.getElementById("transactionSearch").value = "";
+
+                    document.getElementById("categoryFilter").value = "";
+
+                    document.getElementById("minAmount").value = "";
+
+                    document.getElementById("maxAmount").value = "";
+
+                    document.getElementById("fromDate").value = "";
+
+                    document.getElementById("toDate").value = "";
+
+                    filterTransactions();
+                }
+
+
+                // Automatically filter while typing/selecting
+
+                document
+                    .getElementById("transactionSearch")
+                    .addEventListener(
+                        "input",
+                        filterTransactions
+                    );
+
+                document
+                    .getElementById("categoryFilter")
+                    .addEventListener(
+                        "change",
+                        filterTransactions
+                    );
+
+                document
+                    .getElementById("minAmount")
+                    .addEventListener(
+                        "input",
+                        filterTransactions
+                    );
+
+                document
+                    .getElementById("maxAmount")
+                    .addEventListener(
+                        "input",
+                        filterTransactions
+                    );
+
+                document
+                    .getElementById("fromDate")
+                    .addEventListener(
+                        "change",
+                        filterTransactions
+                    );
+
+                document
+                    .getElementById("toDate")
+                    .addEventListener(
+                        "change",
+                        filterTransactions
+                    );
+
+
+                // Initial count
+
+                filterTransactions();
+
+            </script>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+                crossorigin="anonymous"></script>
+
+</body>
+
+</html>

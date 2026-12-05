@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Fintera | Budget Management</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark dashboard-navbar">
+
+    <div class="container-fluid px-4">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="{{ url_for('ui') }}"
+        >
+            FINTERA
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#budgetNavbar"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="budgetNavbar"
+        >
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('ui') }}"
+                    >
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('mod_page') }}"
+                    >
+                        Transactions
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link active"
+                        href="{{ url_for('budget') }}"
+                    >
+                        Budget
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('ana') }}"
+                    >
+                        Analysis
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container py-5">
+
+
+<!-- =====================================================
+     PAGE HEADING
+===================================================== -->
+
+<div class="d-flex flex-wrap
+            justify-content-between
+            align-items-center
+            gap-3 mb-4">
+
+    <div>
+
+        <p class="dashboard-label mb-1">
+            FINANCIAL PLANNING
+        </p>
+
+        <h1 class="fw-bold">
+            Budget Management
+        </h1>
+
+        <p class="text-muted mb-0">
+            Set spending limits and track your progress.
+        </p>
+
+    </div>
+
+
+    <!-- MONTH SELECTOR -->
+
+    <form
+        method="GET"
+        action="{{ url_for('budget') }}"
+    >
+
+        <label class="form-label fw-semibold">
+            Month
+        </label>
+
+        <input
+            type="month"
+            name="month"
+            value="{{ selected_month }}"
+            class="form-control"
+            onchange="this.form.submit()"
+        >
+
+    </form>
+
+</div>
+
+
+<!-- =====================================================
+     FLASH MESSAGES
+===================================================== -->
+
+{% with messages =
+    get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <div
+                class="alert
+                {% if category == 'success' %}
+                    alert-success
+                {% else %}
+                    alert-danger
+                {% endif %}
+                alert-dismissible fade show"
+            >
+
+                {{ message }}
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                ></button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+
+
+<!-- =====================================================
+     OVERVIEW
+===================================================== -->
+
+<div class="row g-4 mb-4">
+
+
+    <div class="col-md-4">
+
+        <div class="finance-card">
+
+            <div class="finance-icon">
+                <i class="bi bi-wallet"></i>
+            </div>
+
+            <div>
+
+                <p class="finance-label">
+                    TOTAL BUDGET
+                </p>
+
+                <h2>
+                    ₹{{ "{:,.2f}".format(total_budget) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="finance-card">
+
+            <div class="finance-icon">
+                <i class="bi bi-cart"></i>
+            </div>
+
+            <div>
+
+                <p class="finance-label">
+                    SPENT
+                </p>
+
+                <h2>
+                    ₹{{ "{:,.2f}".format(total_spent) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="finance-card">
+
+            <div class="finance-icon">
+                <i class="bi bi-piggy-bank"></i>
+            </div>
+
+            <div>
+
+                <p class="finance-label">
+                    REMAINING
+                </p>
+
+                <h2
+                    class="
+                    {% if total_remaining < 0 %}
+                        text-danger
+                    {% else %}
+                        text-success
+                    {% endif %}
+                    "
+                >
+
+                    ₹{{ "{:,.2f}".format(total_remaining) }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     OVERALL PROGRESS
+===================================================== -->
+
+<div class="dashboard-panel mb-4">
+
+    <div class="d-flex
+                justify-content-between
+                align-items-center">
+
+        <div>
+
+            <h4 class="fw-bold">
+                Monthly Budget Usage
+            </h4>
+
+            <p class="text-muted mb-0">
+                Overall spending against your budgets
+            </p>
+
+        </div>
+
+
+        <h3
+            class="
+            {% if overall_percentage > 100 %}
+                text-danger
+            {% endif %}
+            "
+        >
+
+            {{ overall_percentage }}%
+
+        </h3>
+
+    </div>
+
+
+    <div class="progress mt-3">
+
+        <div
+            class="progress-bar
+            {% if overall_percentage > 100 %}
+                bg-danger
+            {% endif %}
+            "
+            style="
+                width:
+                {{ [overall_percentage, 100] | min }}%;
+            "
+        >
+
+            {{ overall_percentage }}%
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+
+<!-- =====================================================
+     ADD BUDGET
+===================================================== -->
+
+<div class="col-lg-4">
+
+    <div class="dashboard-panel">
+
+        <h4 class="fw-bold mb-4">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Set Budget
+
+        </h4>
+
+
+        <form method="POST">
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Month
+                </label>
+
+                <input
+                    type="month"
+                    name="month"
+                    class="form-control"
+                    value="{{ selected_month }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Category
+                </label>
+
+                <select
+                    name="category"
+                    class="form-select"
+                    required
+                >
+
+                    <option value="">
+                        Select category
+                    </option>
+
+                    <option value="Food">
+                        Food
+                    </option>
+
+                    <option value="Shopping">
+                        Shopping
+                    </option>
+
+                    <option value="Travel">
+                        Travel
+                    </option>
+
+                    <option value="Rent">
+                        Rent
+                    </option>
+
+                    <option value="Bills">
+                        Bills
+                    </option>
+
+                    <option value="Utilities">
+                        Utilities
+                    </option>
+
+                    <option value="Education">
+                        Education
+                    </option>
+
+                    <option value="Health">
+                        Health
+                    </option>
+
+                    <option value="Personal">
+                        Personal
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Budget Amount
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        ₹
+                    </span>
+
+                    <input
+                        type="number"
+                        name="amount"
+                        class="form-control"
+                        min="1"
+                        step="0.01"
+                        placeholder="5000"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary w-100"
+            >
+
+                <i class="bi bi-check-circle"></i>
+
+                Save Budget
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CATEGORY BUDGETS
+===================================================== -->
+
+<div class="col-lg-8">
+
+    <div class="dashboard-panel">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <h4>
+                    Category Budgets
+                </h4>
+
+                <p>
+                    Spending progress for
+                    {{ selected_month }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% if budgets %}
+
+
+            {% for item in budgets %}
+
+
+            <div class="budget-item mb-4">
+
+
+                <div
+                    class="d-flex
+                    justify-content-between
+                    align-items-start
+                    mb-2"
+                >
+
+
+                    <div>
+
+                        <h5 class="fw-bold mb-1">
+
+                            {{ item.category }}
+
+                            {% if item.over_budget %}
+
+                                <span
+                                    class="badge bg-danger ms-2"
+                                >
+                                    Over Budget
+                                </span>
+
+                            {% endif %}
+
+                        </h5>
+
+
+                        <span class="text-muted">
+
+                            ₹{{ "{:,.2f}".format(item.spent) }}
+
+                            spent of
+
+                            ₹{{ "{:,.2f}".format(item.budget) }}
+
+                        </span>
+
+                    </div>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'delete_budget',
+                            budget_id=item.id
+                        ) }}"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="month"
+                            value="{{ selected_month }}"
+                        >
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-outline-danger btn-sm"
+                            onclick="
+                                return confirm(
+                                    'Delete this budget?'
+                                );
+                            "
+                        >
+
+                            <i class="bi bi-trash"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div class="progress mb-2">
+
+                    <div
+                        class="progress-bar
+                        {% if item.over_budget %}
+                            bg-danger
+                        {% endif %}
+                        "
+                        style="
+                            width:
+                            {{ [item.percentage, 100] | min }}%;
+                        "
+                    >
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="d-flex
+                    justify-content-between"
+                >
+
+                    <small class="text-muted">
+
+                        {{ item.percentage }}% used
+
+                    </small>
+
+
+                    <small
+                        class="
+                        {% if item.remaining < 0 %}
+                            text-danger
+                        {% else %}
+                            text-success
+                        {% endif %}
+                        fw-semibold"
+                    >
+
+                        {% if item.remaining >= 0 %}
+
+                            ₹{{ "{:,.2f}".format(
+                                item.remaining
+                            ) }}
+                            remaining
+
+                        {% else %}
+
+                            ₹{{ "{:,.2f}".format(
+                                item.remaining | abs
+                            ) }}
+                            over budget
+
+                        {% endif %}
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty-state">
+
+                <i class="bi bi-wallet"></i>
+
+                <h5>
+                    No budgets for this month
+                </h5>
+
+                <p>
+                    Create your first category budget
+                    using the form.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+</div>
+
+</main>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fintera | Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Fintera CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body class="dashboard-body">
+
+    <!-- ==========================================================
+     NAVBAR
+========================================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark dashboard-navbar">
+
+        <div class="container-fluid px-4">
+
+            <a class="navbar-brand fw-bold" href="{{ url_for('ui') }}">
+
+                <img src="{{ url_for('static', filename='logo.png') }}" width="42" height="42" class="me-2"
+                    alt="Fintera">
+
+                FINTERA
+
+            </a>
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('ui') }}">
+                            <i class="bi bi-speedometer2"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('data') }}">
+                            <i class="bi bi-database"></i>
+                            Data
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('mod_page') }}">
+                            <i class="bi bi-receipt"></i>
+                            Transactions
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('add') }}">
+                            <i class="bi bi-wallet2"></i>
+                            Funds
+                        </a>
+                    </li>
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="{{ url_for('goals') }}">
+
+                            <i class="bi bi-bullseye"></i>
+                            Goals
+
+                        </a>
+
+                    </li>
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="{{ url_for('investments') }}">
+
+                            <i class="bi bi-graph-up-arrow"></i>
+                            Investments
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('ana') }}">
+                            <i class="bi bi-bar-chart"></i>
+                            Analysis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="{{ url_for('budget') }}">
+
+                            <i class="bi bi-wallet"></i>
+                            Budget
+
+                        </a>
+
+                    </li>
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="{{ url_for('reports') }}">
+
+                            <i class="bi bi-file-earmark-bar-graph"></i>
+
+                            Reports
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('summ') }}">
+                            <i class="bi bi-file-earmark-bar-graph"></i>
+                            Summary
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('feed') }}">
+                            <i class="bi bi-chat-left-text"></i>
+                            Feedback
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+
+                        <a class="nav-link" href="{{ url_for('admin_login') }}">
+
+                            <i class="bi bi-shield-lock"></i>
+                            Admin Portal
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item ms-lg-3">
+
+                        <a class="btn btn-outline-light btn-sm px-3" href="{{ url_for('logout') }}">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Logout
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==========================================================
+     MAIN DASHBOARD
+========================================================== -->
+
+    <main class="container-fluid px-4 py-4">
+
+        <!-- Welcome -->
+
+        <div class="dashboard-welcome mb-4">
+
+            <div>
+
+                <p class="dashboard-label">
+                    PERSONAL FINANCE DASHBOARD
+                </p>
+
+                <h1>
+                    Welcome back, {{ username }} 👋
+                </h1>
+
+                <p class="text-muted">
+                    Here's your financial overview at a glance.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-date">
+
+                <i class="bi bi-calendar3"></i>
+
+                {{ current_date.strftime('%d %B %Y') }}
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================================
+         STAT CARDS
+    ======================================================= -->
+
+        <div class="row g-4 mb-4">
+
+
+            <!-- TOTAL FUNDS -->
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="finance-card funds-card">
+
+                    <div class="finance-icon">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+
+                    <div>
+
+                        <p class="finance-label">
+                            TOTAL FUNDS
+                        </p>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(total_funds) }}
+                        </h2>
+
+                        <small>
+                            Total money recorded
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL SPENDING -->
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="finance-card spending-card">
+
+                    <div class="finance-icon">
+                        <i class="bi bi-credit-card"></i>
+                    </div>
+
+                    <div>
+
+                        <p class="finance-label">
+                            TOTAL SPENDING
+                        </p>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(total_spending) }}
+                        </h2>
+
+                        <small>
+                            All recorded expenses
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVINGS -->
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="finance-card savings-card">
+
+                    <div class="finance-icon">
+                        <i class="bi bi-piggy-bank"></i>
+                    </div>
+
+                    <div>
+
+                        <p class="finance-label">
+                            NET SAVINGS
+                        </p>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(savings) }}
+                        </h2>
+
+                        <small>
+                            Funds − Spending
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MONTHLY SPENDING -->
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="finance-card monthly-card">
+
+                    <div class="finance-icon">
+                        <i class="bi bi-calendar-month"></i>
+                    </div>
+
+                    <div>
+
+                        <p class="finance-label">
+                            THIS MONTH
+                        </p>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(monthly_spending) }}
+                        </h2>
+
+                        <small>
+                            Current month spending
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================================
+     FINTERA AI - FINANCIAL HEALTH PROFILE
+     ========================================================== -->
+
+        <div class="container mt-4">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-body p-4">
+
+                    <div class="row align-items-center">
+
+                        <!-- LEFT SIDE -->
+                        <div class="col-lg-4 text-center">
+
+                            <div class="mb-3">
+
+                                <i class="bi bi-robot" style="font-size: 3rem;"></i>
+
+                            </div>
+
+                            <h3 class="fw-bold">
+                                Fintera AI
+                            </h3>
+
+                            <p class="text-muted">
+                                Financial Health Profile
+                            </p>
+
+
+                            <!-- SCORE -->
+
+                            <div class="my-4">
+
+                                <div style="
+                                width: 150px;
+                                height: 150px;
+                                border-radius: 50%;
+                                border: 10px solid #0d6efd;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                margin: auto;
+                            ">
+
+                                    <div>
+
+                                        <h1 class="fw-bold mb-0">
+
+                                            {{ financial_health_score }}
+
+                                        </h1>
+
+                                        <small>
+                                            / 100
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PROFILE -->
+
+                            <span class="badge bg-primary fs-6 px-3 py-2">
+
+                                {{ financial_profile }}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- RIGHT SIDE -->
+
+                        <div class="col-lg-8">
+
+                            <h4 class="fw-bold mb-4">
+
+                                <i class="bi bi-bar-chart-line"></i>
+
+                                Financial Health Breakdown
+
+                            </h4>
+
+
+                            <!-- SAVINGS -->
+
+                            <div class="mb-4">
+
+                                <div class="d-flex justify-content-between">
+
+                                    <span class="fw-semibold">
+                                        Savings Rate
+                                    </span>
+
+                                    <span>
+                                        {{ financial_savings_rate }}%
+                                    </span>
+
+                                </div>
+
+                                <div class="progress mt-2">
+
+                                    <div class="progress-bar bg-success" role="progressbar"
+                                        style="width: {{ [financial_savings_rate, 100]|min }}%;"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- BUDGET -->
+
+                            <div class="mb-4">
+
+                                <div class="d-flex justify-content-between">
+
+                                    <span class="fw-semibold">
+                                        Budget Health
+                                    </span>
+
+                                    <span>
+                                        {{ financial_budget_score }}/100
+                                    </span>
+
+                                </div>
+
+                                <div class="progress mt-2">
+
+                                    <div class="progress-bar bg-info" role="progressbar"
+                                        style="width: {{ financial_budget_score }}%;"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- GOALS -->
+
+                            <div class="mb-4">
+
+                                <div class="d-flex justify-content-between">
+
+                                    <span class="fw-semibold">
+                                        Goal Progress
+                                    </span>
+
+                                    <span>
+                                        {{ financial_goal_score }}/100
+                                    </span>
+
+                                </div>
+
+                                <div class="progress mt-2">
+
+                                    <div class="progress-bar bg-warning" role="progressbar"
+                                        style="width: {{ financial_goal_score }}%;"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SPENDING STABILITY -->
+
+                            <div class="mb-4">
+
+                                <div class="d-flex justify-content-between">
+
+                                    <span class="fw-semibold">
+                                        Spending Stability
+                                    </span>
+
+                                    <span>
+                                        {{ financial_spending_stability }}/100
+                                    </span>
+
+                                </div>
+
+                                <div class="progress mt-2">
+
+                                    <div class="progress-bar bg-primary" role="progressbar"
+                                        style="width: {{ financial_spending_stability }}%;"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- EXPLANATION -->
+
+                            <div class="alert alert-light border mt-4">
+
+                                <i class="bi bi-lightbulb-fill"></i>
+
+                                <strong>
+                                    Fintera AI Insight:
+                                </strong>
+
+                                Your financial profile is currently classified as
+
+                                <strong>
+                                    {{ financial_profile }}
+                                </strong>
+
+                                based on your savings behaviour,
+                                budget utilization, financial goals,
+                                and spending stability.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================================
+     SIMILAR USER BEHAVIOUR
+========================================================== -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body">
+
+                <h3 class="mb-2">
+                    <i class="bi bi-people-fill"></i>
+                    Similar User Behaviour
+                </h3>
+
+                <p class="text-muted">
+                    Fintera compares your financial behaviour
+                    with users in the same behavioural group.
+                </p>
+
+                <div class="alert alert-primary">
+
+                    <strong>
+                        Your Behavioural Group:
+                    </strong>
+
+                    {{ similar_cluster_name }}
+
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+
+                        <div class="border rounded p-3 h-100">
+
+                            <small class="text-muted">
+                                Similar Users
+                            </small>
+
+                            <h3 class="mt-2">
+                                {{ similar_users_count }}
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <div class="border rounded p-3 h-100">
+
+                            <small class="text-muted">
+                                Avg. Savings Rate
+                            </small>
+
+                            <h3 class="mt-2">
+                                {{ similar_average_savings_rate }}%
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <div class="border rounded p-3 h-100">
+
+                            <small class="text-muted">
+                                Avg. Expenses
+                            </small>
+
+                            <h3 class="mt-2">
+                                ₹{{ "{:,.2f}".format(
+                                similar_average_expenses
+                                ) }}
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <div class="border rounded p-3 h-100">
+
+                            <small class="text-muted">
+                                Avg. Goals
+                            </small>
+
+                            <h3 class="mt-2">
+                                {{ similar_average_goals }}
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mt-4">
+
+                    <h5>
+                        Fintera AI Insight
+                    </h5>
+
+                    <p class="mb-0">
+                        {{ similar_user_insight }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================================
+     FINTERA AI - RISK PROFILE
+========================================================== -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body">
+
+                <h3 class="mb-2">
+                    <i class="bi bi-shield-check"></i>
+                    Fintera Financial Risk Profile
+                </h3>
+
+                <p class="text-muted">
+                    Your profile is generated from your financial
+                    behaviour, savings, spending stability and
+                    behavioural group.
+                </p>
+
+                <div class="row g-4 mt-2">
+
+                    <!-- Profile -->
+
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-4 text-center">
+
+                            <h5>
+                                Behavioural Risk Profile
+                            </h5>
+
+                            {% if risk_profile.profile == 'Growth' %}
+
+                            <span class="badge bg-success fs-5 px-4 py-2">
+                                Growth
+                            </span>
+
+                            {% elif risk_profile.profile == 'Balanced' %}
+
+                            <span class="badge bg-warning text-dark fs-5 px-4 py-2">
+                                Balanced
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-primary fs-5 px-4 py-2">
+                                Conservative
+                            </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Risk Score -->
+
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-4 text-center">
+
+                            <h5>
+                                Financial Capacity Score
+                            </h5>
+
+                            <div class="display-5 fw-bold mt-2">
+                                {{ risk_profile.score }}
+                            </div>
+
+                            <small class="text-muted">
+                                / 100
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Behaviour -->
+
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-4">
+
+                            <h5>
+                                Behavioural Group
+                            </h5>
+
+                            <p class="fs-5 mb-0">
+
+                                {{ risk_profile.cluster_name }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Explanation -->
+
+                <div class="alert alert-light border mt-4">
+
+                    <h5>
+                        Why this profile?
+                    </h5>
+
+                    <p class="mb-2">
+
+                        {{ risk_profile.description }}
+
+                    </p>
+
+                    <p class="mb-0">
+
+                        {{ risk_profile.recommendation }}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Disclaimer -->
+
+                <small class="text-muted">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    This is an educational behavioural profile
+                    generated from Fintera's prototype financial
+                    analytics. It is not a regulated investment
+                    suitability assessment or a guarantee of returns.
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================================
+     FINTERA AI - INVESTMENT SCENARIOS
+========================================================== -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body">
+
+                <h3 class="mb-2">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    Fintera Investment Scenarios
+                </h3>
+
+                <p class="text-muted">
+                    Illustrative allocation scenarios based on your
+                    current financial behavioural profile.
+                </p>
+
+
+                <!-- Monthly investment -->
+                <!-- ==========================================================
+     MONTHLY INVESTMENT INPUT
+========================================================== -->
+
+                <div class="border rounded p-4 mb-4">
+
+                    <h5 class="mb-3">
+                        How much can you invest every month?
+                    </h5>
+
+                    <form method="GET" action="{{ url_for('ui') }}">
+
+                        <div class="row align-items-end">
+
+                            <div class="col-md-8">
+
+                                <label class="form-label">
+                                    Monthly Investment Amount
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ₹
+                                    </span>
+
+                                    <input type="number" name="investment_amount" class="form-control" min="0"
+                                        step="100" value="{{ investment_scenarios.monthly_amount }}"
+                                        placeholder="Enter amount" required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-magic"></i>
+                                    Generate Scenarios
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="alert alert-light border">
+
+                    <strong>
+                        Illustrative Monthly Investment:
+                    </strong>
+
+                    ₹{{ "{:,.2f}".format(
+                    investment_scenarios.monthly_amount
+                    ) }}
+
+                </div>
+
+
+                <!-- Selected profile -->
+
+                <div class="alert alert-primary">
+
+                    <strong>
+                        Your Current Profile:
+                    </strong>
+
+                    {{ investment_scenarios.selected_profile }}
+
+                    <br>
+
+                    <small>
+                        Fintera highlights the scenario corresponding
+                        to your current behavioural risk profile.
+                    </small>
+
+                </div>
+
+
+                <!-- ==================================================
+             SCENARIO CARDS
+        =================================================== -->
+
+                <div class="row g-4">
+
+
+                    <!-- Conservative -->
+
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-4 h-100">
+
+                            <h4>
+                                Conservative
+                            </h4>
+
+                            <p class="text-muted">
+                                Greater emphasis on relatively
+                                lower-volatility asset categories.
+                            </p>
+
+
+                            {% set conservative =
+                            investment_scenarios.scenarios['Conservative']
+                            %}
+
+
+                            <div class="mb-2">
+                                Equity
+                                <strong class="float-end">
+                                    {{ conservative.allocation['Equity'] }}%
+                                </strong>
+                            </div>
+
+                            <div class="mb-2">
+                                Debt
+                                <strong class="float-end">
+                                    {{ conservative.allocation['Debt'] }}%
+                                </strong>
+                            </div>
+
+                            <div class="mb-2">
+                                Gold
+                                <strong class="float-end">
+                                    {{ conservative.allocation['Gold'] }}%
+                                </strong>
+                            </div>
+
+                            <div class="mb-3">
+                                Cash / Other
+                                <strong class="float-end">
+                                    {{ conservative.allocation['Cash / Other'] }}%
+                                </strong>
+                            </div>
+
+                            <hr>
+
+                            <strong>
+                                Monthly allocation
+                            </strong>
+
+                            <div class="mt-2">
+
+                                Equity:
+                                ₹{{ "{:,.2f}".format(
+                                conservative.amounts['Equity']
+                                ) }}
+
+                                <br>
+
+                                Debt:
+                                ₹{{ "{:,.2f}".format(
+                                conservative.amounts['Debt']
+                                ) }}
+
+                                <br>
+
+                                Gold:
+                                ₹{{ "{:,.2f}".format(
+                                conservative.amounts['Gold']
+                                ) }}
+
+                                <br>
+
+                                Cash / Other:
+                                ₹{{ "{:,.2f}".format(
+                                conservative.amounts['Cash / Other']
+                                ) }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Balanced -->
+
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-4 h-100
+                    {% if investment_scenarios.selected_profile == 'Balanced' %}
+                        border-warning border-3
+                    {% endif %}">
+
+                            <h4>
+
+                                Balanced
+
+                                {% if investment_scenarios.selected_profile == 'Balanced' %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Current Profile
+                                </span>
+
+                                {% endif %}
+
+                            </h4>
+
+                            <p class="text-muted">
+                                A middle-ground illustrative
+                                allocation across asset categories.
+                            </p>
+
+
+                            {% set balanced =
+                            investment_scenarios.scenarios['Balanced']
+                            %}
+
+
+                            <div class="mb-2">
+                                Equity
+                                <strong class="float-end">
+                                    {{ balanced.allocation['Equity'] }}%
+                                </strong>
+                            </div>
+
+                            <div class="mb-2">
+                                Debt
+                                <strong class="float-end">
+                                    {{ balanced.allocation['Debt'] }}%
+                                </strong>
+                            </div>
+
+                            <div class="mb-2">
+                                Gold
+                                <strong class="float-end">
+                                    {{ balanced.allocation['Gold'] }}%
+                                </strong>
+                            </div>
+
+                            <div class="mb-3">
+                                Cash / Other
+                                <strong class="float-end">
+                                    {{ balanced.allocation['Cash / Other'] }}%
+                                </strong>
+                            </div>
+
+                            <hr>
+
+                            <strong>
+                                Monthly allocation
+                            </strong>
+
+                            <div class="mt-2">
+
+                                Equity:
+                                ₹{{ "{:,.2f}".format(
+                                balanced.amounts['Equity']
+                                ) }}
+
+                                <br>
+
+                                Debt:
+                                ₹{{ "{:,.2f}".format(
+                                balanced.amounts['Debt']
+                                ) }}
+
+                                <br>
+
+                                Gold:
+                                ₹{{ "{:,.2f}".format(
+                                balanced.amounts['Gold']
+                                ) }}
+
+                                <br>
+
+                                Cash / Other:
+                                ₹{{ "{:,.2f}".format(
+                                balanced.amounts['Cash / Other']
+                                ) }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Growth -->
+
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-4 h-100
+                    {% if investment_scenarios.selected_profile == 'Growth' %}
+                        border-success border-3
+                    {% endif %}">
+
+                            <h4>
+
+                                Growth
+
+                                {% if investment_scenarios.selected_profile == 'Growth' %}
+
+                                <span class="badge bg-success">
+                                    Current Profile
+                                </span>
+
+                                {% endif %}
+
+                            </h4>
+
+                            <p class="text-muted">
+                                Greater allocation toward growth-oriented
+                                asset categories.
+                            </p>
+
+
+                            {% set growth =
+                            investment_scenarios.scenarios['Growth']
+                            %}
+
+
+                            <div class="mb-2">
+                                Equity
+                                <strong class="float-end">
+                                    {{ growth.allocation['Equity'] }}%
+                                </strong>
+                            </div>
+
+                            <div class="mb-2">
+                                Debt
+                                <strong class="float-end">
+                                    {{ growth.allocation['Debt'] }}%
+                                </strong>
+                            </div>
+
+                            <div class="mb-2">
+                                Gold
+                                <strong class="float-end">
+                                    {{ growth.allocation['Gold'] }}%
+                                </strong>
+                            </div>
+
+                            <div class="mb-3">
+                                Cash / Other
+                                <strong class="float-end">
+                                    {{ growth.allocation['Cash / Other'] }}%
+                                </strong>
+                            </div>
+
+                            <hr>
+
+                            <strong>
+                                Monthly allocation
+                            </strong>
+
+                            <div class="mt-2">
+
+                                Equity:
+                                ₹{{ "{:,.2f}".format(
+                                growth.amounts['Equity']
+                                ) }}
+
+                                <br>
+
+                                Debt:
+                                ₹{{ "{:,.2f}".format(
+                                growth.amounts['Debt']
+                                ) }}
+
+                                <br>
+
+                                Gold:
+                                ₹{{ "{:,.2f}".format(
+                                growth.amounts['Gold']
+                                ) }}
+
+                                <br>
+
+                                Cash / Other:
+                                ₹{{ "{:,.2f}".format(
+                                growth.amounts['Cash / Other']
+                                ) }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Disclaimer -->
+
+                <div class="alert alert-warning mt-4 mb-0">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    <strong>Important:</strong>
+
+                    These are illustrative scenarios just made for fintera
+                    financial-behaviour
+                    analysis. Please please please dont belive them... they are just for mine personal use...
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================================
+     FINTERA AI - PERSONALIZED RECOMMENDATIONS
+========================================================== -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body">
+
+                <h3 class="mb-2">
+                    <i class="bi bi-stars"></i>
+                    Fintera Personalized Recommendations
+                </h3>
+
+                <p class="text-muted">
+                    Suggestions generated from your financial
+                    behaviour, goals, budget and behavioural group.
+                </p>
+
+                {% if recommendations %}
+
+                {% for recommendation in recommendations %}
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="me-3">
+
+                            <i class="bi
+                                {{ recommendation.icon }}" style="font-size: 1.5rem;">
+                            </i>
+
+                        </div>
+
+                        <div class="flex-grow-1">
+
+                            <div class="d-flex
+                                        justify-content-between
+                                        align-items-center">
+
+                                <h5 class="mb-1">
+
+                                    {{ recommendation.title }}
+
+                                </h5>
+
+                                {% if recommendation.priority == 'High' %}
+
+                                <span class="badge bg-danger">
+                                    High Priority
+                                </span>
+
+                                {% elif recommendation.priority == 'Medium' %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Medium Priority
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-success">
+                                    Maintain
+                                </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ recommendation.type }}
+
+                            </small>
+
+                            <p class="mb-0 mt-2">
+
+                                {{ recommendation.message }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                {% else %}
+
+                <div class="alert alert-info">
+
+                    Fintera does not have enough financial
+                    information to generate recommendations yet.
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================================
+     SMART BUDGET ALERTS
+     ========================================================== -->
+
+        <div class="container mt-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <div>
+
+                            <h4 class="mb-1">
+                                <i class="bi bi-bell-fill"></i>
+                                Smart Budget Alerts
+                            </h4>
+
+                            <p class="text-muted mb-0">
+                                Stay informed about your current month's budgets.
+                            </p>
+
+                        </div>
+
+                        <span class="badge bg-primary">
+                            {{ budget_alerts|length }}
+                            Alert(s)
+                        </span>
+
+                    </div>
+
+
+                    {% if budget_alerts %}
+
+                    <div class="row g-3">
+
+                        {% for alert in budget_alerts %}
+
+                        <div class="col-md-6 col-xl-4">
+
+                            <div class="alert alert-{{ alert.type }} h-100 mb-0" role="alert">
+
+                                <div class="d-flex align-items-start">
+
+                                    <i class="bi {{ alert.icon }}" style="font-size: 1.5rem; margin-right: 12px;"></i>
+
+                                    <div>
+
+                                        <h6 class="fw-bold mb-1">
+
+                                            {{ alert.category }}
+
+                                        </h6>
+
+                                        <p class="mb-2">
+
+                                            {{ alert.message }}
+
+                                        </p>
+
+                                        <small class="fw-semibold">
+
+                                            {{ alert.percentage }}%
+                                            of budget used
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="text-center py-4">
+
+                        <i class="bi bi-shield-check" style="font-size: 2.5rem;"></i>
+
+                        <h5 class="mt-2">
+                            No budget alerts
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            You don't have any active budgets for this month.
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================================
+         SAVINGS PROGRESS
+    ======================================================= -->
+
+        <div class="dashboard-panel mb-4">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h4 class="mb-1">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        Savings Performance
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Your current savings percentage
+                    </p>
+
+                </div>
+
+
+                <h3 class="mb-0">
+                    {{ savings_percentage }}%
+                </h3>
+
+            </div>
+
+
+            <div class="progress mt-3">
+
+                <div class="progress-bar" role="progressbar"
+                    style="width: {{ savings_percentage if savings_percentage > 0 else 0 }}%;"
+                    aria-valuenow="{{ savings_percentage }}" aria-valuemin="0" aria-valuemax="100">
+
+                    {{ savings_percentage }}%
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================================
+         CHARTS
+    ======================================================= -->
+
+        <div class="row g-4 mb-4">
+
+
+            <!-- EXPENSE TREND -->
+
+            <div class="col-lg-8">
+
+                <div class="dashboard-panel chart-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <h4>
+                                <i class="bi bi-graph-up"></i>
+                                Expense Trend
+                            </h4>
+
+                            <p>
+                                Spending over time
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas id="expenseTrendChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY CHART -->
+
+            <div class="col-lg-4">
+
+                <div class="dashboard-panel chart-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <h4>
+                                <i class="bi bi-pie-chart"></i>
+                                Spending Categories
+                            </h4>
+
+                            <p>
+                                Where your money goes
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="category-chart-container">
+
+                        <canvas id="categoryChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================================
+         RECENT TRANSACTIONS
+    ======================================================= -->
+
+        <div class="dashboard-panel mb-4">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h4>
+                        <i class="bi bi-clock-history"></i>
+                        Recent Transactions
+                    </h4>
+
+                    <p>
+                        Your latest recorded expenses
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('mod_page') }}" class="btn btn-primary">
+                    View All
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            {% if recent_transactions %}
+
+            <div class="table-responsive">
+
+                <table class="table dashboard-table align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Category</th>
+
+                            <th>Description</th>
+
+                            <th>Date</th>
+
+                            <th class="text-end">Amount</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for transaction in recent_transactions %}
+
+                        <tr>
+
+                            <td>
+
+                                <span class="category-badge">
+                                    {{ transaction.category }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+                                {{ transaction.description }}
+                            </td>
+
+
+                            <td>
+                                {{ transaction.date }}
+                            </td>
+
+
+                            <td class="text-end fw-bold text-danger">
+
+                                - ₹{{ "{:,.2f}".format(transaction.amount) }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <i class="bi bi-receipt"></i>
+
+                <h5>No transactions yet</h5>
+
+                <p>
+                    Start tracking your expenses to see them here.
+                </p>
+
+                <a href="{{ url_for('mod_page') }}" class="btn btn-primary">
+                    Add Transaction
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ======================================================
+         QUICK ACTIONS
+    ======================================================= -->
+
+        <h3 class="section-title mb-3">
+            Quick Actions
+        </h3>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-md-6 col-xl">
+
+                <a href="{{ url_for('mod_page') }}" class="quick-action">
+
+                    <i class="bi bi-plus-circle"></i>
+
+                    <div>
+
+                        <h5>Add Expense</h5>
+
+                        <p>
+                            Record a new transaction
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-6 col-xl">
+
+                <a href="{{ url_for('add') }}" class="quick-action">
+
+                    <i class="bi bi-wallet2"></i>
+
+                    <div>
+
+                        <h5>Add Funds</h5>
+
+                        <p>
+                            Record income or funds
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+            <div class="col-md-6 col-xl">
+
+                <a href="{{ url_for('budget') }}" class="quick-action">
+
+                    <i class="bi bi-wallet"></i>
+
+                    <div>
+
+                        <h5>Budget</h5>
+
+                        <p>
+                            Set monthly spending limits
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+            <div class="col-md-6 col-xl">
+
+                <a href="{{ url_for('goals') }}" class="quick-action">
+
+                    <i class="bi bi-bullseye"></i>
+
+                    <div>
+
+                        <h5>Financial Goals</h5>
+
+                        <p>
+                            Track your savings goals
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+            <div class="col-md-6 col-xl">
+                <a href="{{ url_for('data') }}" class="quick-action">
+                    <i class="bi bi-database"></i>
+
+                    <div>
+                        <h5>Data</h5>
+                        <p>
+                            View and filter your financial data
+                        </p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-xl">
+
+                <a href="{{ url_for('reports') }}" class="quick-action">
+
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+
+                    <div>
+
+                        <h5>Monthly Report</h5>
+
+                        <p>
+                            View your financial report
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+
+            <div class="col-md-6 col-xl">
+
+                <a href="{{ url_for('ana') }}" class="quick-action">
+
+                    <i class="bi bi-bar-chart-line"></i>
+
+                    <div>
+
+                        <h5>Analysis</h5>
+
+                        <p>
+                            Explore your financial data
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-6 col-xl">
+
+                <a href="{{ url_for('summ') }}" class="quick-action">
+
+                    <i class="bi bi-file-earmark-text"></i>
+
+                    <div>
+
+                        <h5>Financial Summary</h5>
+
+                        <p>
+                            View your complete summary
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==========================================================
+     CHART JAVASCRIPT
+========================================================== -->
+
+    <script>
+
+        // ==========================================================
+        // DATA FROM FLASK
+        // ==========================================================
+
+        const expenseDates = {{ expense_dates | tojson }};
+
+        const expenseValues = {{ expense_values | tojson }};
+
+        const categoryLabels = {{ category_labels | tojson }};
+
+        const categoryValues = {{ category_values | tojson }};
+
+
+        // ==========================================================
+        // EXPENSE TREND CHART
+        // ==========================================================
+
+        const expenseCanvas =
+            document.getElementById('expenseTrendChart');
+
+
+        new Chart(expenseCanvas, {
+
+            type: 'line',
+
+            data: {
+
+                labels: expenseDates,
+
+                datasets: [{
+
+                    label: 'Daily Spending',
+
+                    data: expenseValues,
+
+                    fill: true,
+
+                    tension: 0.35,
+
+                    borderWidth: 3,
+
+                    pointRadius: 4
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: true
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+
+                            callback: function (value) {
+
+                                return '₹' +
+                                    Number(value).toLocaleString('en-IN');
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+
+        // ==========================================================
+        // CATEGORY PIE CHART
+        // ==========================================================
+
+        const categoryCanvas =
+            document.getElementById('categoryChart');
+
+
+        new Chart(categoryCanvas, {
+
+            type: 'doughnut',
+
+            data: {
+
+                labels: categoryLabels,
+
+                datasets: [{
+
+                    label: 'Spending',
+
+                    data: categoryValues,
+
+                    borderWidth: 2
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        position: 'bottom'
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>

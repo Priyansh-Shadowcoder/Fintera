@@ -1,0 +1,399 @@
+.profile-card {
+  display: flex;         
+  align-items: center;   
+  padding: 20px;
+  background-color: #89b4ed;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);    
+  margin: 20px;          
+  gap: 20px;             
+}
+
+
+.profile-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 0%;  
+  object-fit: cover;   
+  border: 1px solid #bfb8b8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.profile-info {
+  flex-grow: 1; 
+}
+
+.profile-name {
+  margin: 2px 0 0 0;
+  font-size: 24px;
+  padding: 4px 8px;
+  font-weight: 500;
+  color: #111;
+}
+
+.profile-title {
+  margin: 2px 0 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  padding: 4px 6px;          
+  border-radius: 0px;
+  color: #007bff; 
+}
+
+.profile-message {
+  margin: 12px 0 0 0;
+  font-size: 18px;
+  color: #070606;
+  padding: 6px 6px;          
+  border-radius: 6px;
+}
+
+/* ==========================================================
+   FINTERA DASHBOARD
+========================================================== */
+
+.dashboard-body {
+    min-height: 100vh;
+    background: #f4f7fb;
+    color: #172033;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ==========================================================
+   NAVBAR
+========================================================== */
+
+.dashboard-navbar {
+    background: #111827;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-navbar .navbar-brand {
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+}
+
+.dashboard-navbar .nav-link {
+    color: #d1d5db;
+    margin-left: 8px;
+    transition: 0.2s;
+}
+
+.dashboard-navbar .nav-link:hover,
+.dashboard-navbar .nav-link.active {
+    color: white;
+}
+
+
+/* ==========================================================
+   WELCOME SECTION
+========================================================== */
+
+.dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.dashboard-label {
+    color: #2563eb;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.dashboard-date {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    color: #4b5563;
+}
+
+
+/* ==========================================================
+   FINANCE CARDS
+========================================================== */
+
+.finance-card {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 145px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.finance-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+.finance-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+.finance-card h2 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin: 4px 0;
+}
+
+.finance-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.finance-card small {
+    color: #9ca3af;
+}
+
+
+/* Individual cards */
+
+.funds-card .finance-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.spending-card .finance-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.savings-card .finance-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.monthly-card .finance-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+
+/* ==========================================================
+   PANELS
+========================================================== */
+
+.dashboard-panel {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-heading h4 {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.panel-heading p {
+    color: #9ca3af;
+    margin: 0;
+}
+
+
+/* ==========================================================
+   PROGRESS BAR
+========================================================== */
+
+.progress {
+    height: 13px;
+    border-radius: 20px;
+    background: #e5e7eb;
+}
+
+.progress-bar {
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   CHARTS
+========================================================== */
+
+.chart-panel {
+    min-height: 430px;
+}
+
+.chart-container {
+    position: relative;
+    height: 330px;
+}
+
+.category-chart-container {
+    position: relative;
+    height: 330px;
+}
+
+
+/* ==========================================================
+   TABLE
+========================================================== */
+
+.dashboard-table {
+    margin-bottom: 0;
+}
+
+.dashboard-table thead th {
+    color: #6b7280;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-table tbody tr {
+    transition: background 0.2s;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   EMPTY STATE
+========================================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+    color: #6b7280;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: #9ca3af;
+}
+
+.empty-state h5 {
+    margin-top: 12px;
+    color: #374151;
+}
+
+
+/* ==========================================================
+   QUICK ACTIONS
+========================================================== */
+
+.section-title {
+    font-weight: 700;
+}
+
+.quick-action {
+    text-decoration: none;
+    color: #172033;
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 110px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    transition: all 0.25s ease;
+}
+
+.quick-action:hover {
+    color: #2563eb;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(15, 23, 42, 0.1);
+}
+
+.quick-action > i {
+    font-size: 2rem;
+    color: #2563eb;
+}
+
+.quick-action h5 {
+    margin: 0 0 5px 0;
+    font-weight: 700;
+}
+
+.quick-action p {
+    margin: 0;
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================================
+   MOBILE RESPONSIVENESS
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 1.8rem;
+    }
+
+    .dashboard-date {
+        width: 100%;
+    }
+
+    .finance-card {
+        min-height: 125px;
+    }
+
+    .dashboard-panel {
+        padding: 18px;
+    }
+
+    .chart-panel {
+        min-height: 380px;
+    }
+
+    .chart-container,
+    .category-chart-container {
+        height: 280px;
+    }
+
+}

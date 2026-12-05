@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fintera - Investment Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin-top: 8px;
+            color: #6b7280;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #111827;
+            color: white;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .card .value {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-card h2 {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+
+            padding: 11px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-btn {
+
+            margin-top: 20px;
+
+            padding: 12px 22px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .table-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.06);
+
+            overflow-x: auto;
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+
+            padding: 14px;
+
+            text-align: left;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+        th {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .positive {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .negative {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .flash {
+
+            padding: 12px 16px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+            background: #e0f2fe;
+        }
+
+        .empty {
+
+            text-align: center;
+
+            padding: 40px;
+
+            color: #6b7280;
+        }
+
+        @media (max-width: 800px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+        }
+
+        .allocation-section {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-subtitle {
+            color: #777;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .allocation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .allocation-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .allocation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .allocation-header strong {
+            font-size: 18px;
+        }
+
+        .allocation-value {
+            margin-top: 10px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .allocation-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .allocation-progress {
+            height: 100%;
+            background: #4f46e5;
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .empty-message {
+            padding: 20px;
+            text-align: center;
+            color: #777;
+        }
+
+        /* ==========================================================
+   MUTUAL FUND SEARCH
+   ========================================================== */
+
+        .mutual-fund-search {
+            display: none;
+            margin-top: 18px;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+        }
+
+        .mutual-fund-search.show {
+            display: block;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-row input {
+            flex: 1;
+        }
+
+        .search-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-btn:hover {
+            background: #4338ca;
+        }
+
+        .search-results {
+            margin-top: 15px;
+        }
+
+        .fund-result {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 13px;
+            margin-top: 10px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .fund-info {
+            flex: 1;
+        }
+
+        .fund-name {
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .fund-code {
+            margin-top: 4px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .select-fund-btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 7px;
+            background: #16a34a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .select-fund-btn:hover {
+            background: #15803d;
+        }
+
+        .search-status {
+            margin-top: 10px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .selected-fund {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 13px;
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            color: #166534;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <div>
+
+                <h1>Investment Portfolio</h1>
+
+                <p>
+                    Track and analyze your investments separately
+                    from your everyday finances.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('ui') }}" class="back-btn">
+
+                ← Dashboard
+
+            </a>
+
+        </div>
+
+
+        {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+        {% for message in messages %}
+
+        <div class="flash">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+        {% endwith %}
+
+
+        <!-- ========================= -->
+        <!-- PORTFOLIO SUMMARY -->
+        <!-- ========================= -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Total Invested</h3>
+
+                <div class="value">
+                    ₹{{ "%.2f"|format(total_invested) }}
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Current Portfolio Value</h3>
+
+                <div class="value">
+                    ₹{{ "%.2f"|format(total_current_value) }}
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Total Gain / Loss</h3>
+
+                <div class="value
+                {% if total_gain_loss >= 0 %}
+                    positive
+                {% else %}
+                    negative
+                {% endif %}
+            ">
+
+                    ₹{{ "%.2f"|format(total_gain_loss) }}
+
+                    <small>
+                        ({{ "%.2f"|format(total_return_percentage) }}%)
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- ADD INVESTMENT -->
+        <!-- ========================= -->
+
+        <div class="form-card">
+
+            <h2>Add Investment</h2>
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Investment Name
+                        </label>
+
+                        <input type="text" name="name" placeholder="e.g. HDFC Index Fund" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Asset Type
+                        </label>
+
+                        <select name="asset_type" id="assetType" required>
+
+                            <option value="">
+                                Select asset type
+                            </option>
+
+                            <option value="Equity">
+                                Equity
+                            </option>
+
+                            <option value="Mutual Fund">
+                                Mutual Fund
+                            </option>
+
+                            <option value="ETF">
+                                ETF
+                            </option>
+
+                            <option value="Debt">
+                                Debt
+                            </option>
+
+                            <option value="Gold">
+                                Gold
+                            </option>
+
+                            <option value="Crypto">
+                                Crypto
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+                    <!-- ==========================================================
+     MUTUAL FUND SEARCH
+     ========================================================== -->
+
+                    <div class="form-group full mutual-fund-search" id="mutualFundSearch">
+
+                        <label>
+                            Search Mutual Fund
+                        </label>
+
+                        <div class="search-row">
+
+                            <input type="text" id="fundSearchInput" placeholder="e.g. HDFC Nifty 50">
+
+                            <button type="button" class="search-btn" onclick="searchMutualFunds()">
+                                Search
+                            </button>
+
+                        </div>
+
+                        <div id="searchStatus" class="search-status"></div>
+
+                        <div id="searchResults" class="search-results"></div>
+
+                        <div id="selectedFund" class="selected-fund"></div>
+
+                        <!-- Scheme code is stored when the user selects a fund -->
+                        <input type="hidden" name="scheme_code" id="schemeCode">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Invested Amount (₹)
+                        </label>
+
+                        <input type="number" name="amount" min="0" step="0.01" placeholder="25000" required>
+
+                    </div>
+
+
+                    <div class="form-group" id="currentValueGroup">
+
+                        <label>
+                            Current Value (₹)
+                        </label>
+
+                        <input type="number" name="current_value" id="currentValueInput" min="0" step="0.01"
+                            placeholder="27000">
+
+                        <small id="currentValueHelp" style="margin-top: 6px; color: #6b7280;">
+                            Enter the current value manually for this asset.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Purchase Date
+                        </label>
+
+                        <input type="date" name="purchase_date" required>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Notes
+                        </label>
+
+                        <textarea name="notes" placeholder="Optional notes about this investment..."></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="submit-btn">
+
+                    + Add Investment
+
+                </button>
+
+            </form>
+
+        </div>
+        <!-- Asset Allocation Analysis -->
+        <div class="allocation-section">
+
+            <h2>Portfolio Allocation</h2>
+            <p class="section-subtitle">
+                Distribution of your portfolio based on current investment value.
+            </p>
+
+            {% if asset_allocation %}
+
+            <div class="allocation-grid">
+
+                {% for asset_type, value in asset_allocation.items() %}
+
+                <div class="allocation-card">
+
+                    <div class="allocation-header">
+                        <span>{{ asset_type }}</span>
+
+                        <strong>
+                            {{ "%.2f"|format(asset_allocation_percentage[asset_type]) }}%
+                        </strong>
+                    </div>
+
+                    <div class="allocation-value">
+                        ₹{{ "%.2f"|format(value) }}
+                    </div>
+
+                    <div class="allocation-bar">
+                        <div class="allocation-progress" style="width: {{ asset_allocation_percentage[asset_type] }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <p class="empty-message">
+                Add investments to see your portfolio allocation.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- INVESTMENT LIST -->
+        <!-- ========================= -->
+
+        <div class="table-card">
+
+            <h2>Your Investments</h2>
+
+            {% if investments %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>Asset Type</th>
+
+                        <th>Invested</th>
+
+                        <th>Current Value</th>
+
+                        <th>Gain / Loss</th>
+                        <th>Units</th>
+                        <th>Latest NAV</th>
+                        <th>Purchase Date</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for investment in investments %}
+
+                    {% set gain = investment.GainLoss %}
+
+                    <tr>
+
+                        <td>
+                            {{ investment.Name }}
+                        </td>
+
+                        <td>
+                            {{ investment.AssetType }}
+                        </td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(investment.Amount) }}
+                        </td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(investment.CurrentValue) }}
+                        </td>
+
+                        <td class="
+                        {% if gain >= 0 %}
+                            positive
+                        {% else %}
+                            negative
+                        {% endif %}
+                        ">
+
+                            ₹{{ "%.2f"|format(gain) }}
+
+                        </td>
+                        <td>
+                            {% if investment.AssetType == "Mutual Fund" and investment.Units %}
+                            {{ "%.4f"|format(investment.Units) }}
+                            {% else %}
+                            —
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if investment.AssetType == "Mutual Fund" and investment.LatestNAV %}
+                            ₹{{ "%.4f"|format(investment.LatestNAV) }}
+                            {% if investment.LatestNAVDate %}
+                            <br>
+                            <small style="color: #6b7280;">
+                                {{ investment.LatestNAVDate }}
+                            </small>
+                            {% endif %}
+                            {% else %}
+                            —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ investment.PurchaseDate }}
+                        </td>
+                        <td>
+
+                            <a href="{{ url_for(
+            'edit_investment',
+            investment_id=investment.id
+        ) }}">
+                                <button type="submit">
+                                    Edit
+                                </button>
+                            </a>
+
+                            <form method="POST" action="{{ url_for(
+            'delete_investment',
+            investment_id=investment.id
+        ) }}" style="display:inline;" onsubmit="return confirm(
+            'Are you sure you want to delete this investment?'
+        );">
+
+                                <button type="submit">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h3>No investments yet</h3>
+
+                <p>
+                    Add your first investment above to start
+                    building your portfolio.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+    <script>
+
+        // ==========================================================
+        // MUTUAL FUND SEARCH
+        // ==========================================================
+
+        const assetTypeSelect = document.getElementById("assetType");
+
+        const mutualFundSearch =
+            document.getElementById("mutualFundSearch");
+
+        const fundSearchInput =
+            document.getElementById("fundSearchInput");
+
+        const searchResults =
+            document.getElementById("searchResults");
+
+        const searchStatus =
+            document.getElementById("searchStatus");
+
+        const selectedFund =
+            document.getElementById("selectedFund");
+
+        const schemeCodeInput =
+            document.getElementById("schemeCode");
+
+        const currentValueGroup =
+            document.getElementById("currentValueGroup");
+
+        const currentValueInput =
+            document.getElementById("currentValueInput");
+
+        const currentValueHelp =
+            document.getElementById("currentValueHelp");
+
+
+        // ----------------------------------------------------------
+        // SHOW / HIDE SEARCH BOX
+        // ----------------------------------------------------------
+
+        assetTypeSelect.addEventListener(
+            "change",
+            function () {
+
+                if (this.value === "Mutual Fund") {
+
+                    mutualFundSearch.classList.add("show");
+
+                    // Mutual Fund current value is calculated automatically
+                    currentValueGroup.style.display = "none";
+                    currentValueInput.value = "";
+                    currentValueInput.required = false;
+
+                } else {
+
+                    mutualFundSearch.classList.remove("show");
+
+                    fundSearchInput.value = "";
+                    searchResults.innerHTML = "";
+                    searchStatus.textContent = "";
+
+                    selectedFund.style.display = "none";
+                    selectedFund.textContent = "";
+
+                    schemeCodeInput.value = "";
+
+                    // Other assets still use manual current value
+                    currentValueGroup.style.display = "flex";
+                    currentValueInput.required = true;
+
+                    currentValueHelp.textContent =
+                        "Enter the current value manually for this asset.";
+                }
+
+            }
+        );
+
+
+        // ----------------------------------------------------------
+        // SEARCH MUTUAL FUNDS
+        // ----------------------------------------------------------
+
+        async function searchMutualFunds() {
+
+            const query =
+                fundSearchInput.value.trim();
+
+            searchResults.innerHTML = "";
+            selectedFund.style.display = "none";
+            searchStatus.textContent = "";
+
+            if (query.length < 2) {
+
+                searchStatus.textContent =
+                    "Please enter at least 2 characters.";
+
+                return;
+            }
+
+            searchStatus.textContent =
+                "Searching mutual funds...";
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/api/mutual-funds/search?q=${encodeURIComponent(query)}`
+                    );
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Search request failed."
+                    );
+
+                }
+
+                const funds =
+                    await response.json();
+
+                searchResults.innerHTML = "";
+
+                if (!funds.length) {
+
+                    searchStatus.textContent =
+                        "No mutual funds found.";
+
+                    return;
+                }
+
+                searchStatus.textContent =
+                    `${funds.length} result(s) found.`;
+
+
+                funds.forEach(function (fund) {
+
+                    const result =
+                        document.createElement("div");
+
+                    result.className =
+                        "fund-result";
+
+
+                    const info =
+                        document.createElement("div");
+
+                    info.className =
+                        "fund-info";
+
+
+                    const name =
+                        document.createElement("div");
+
+                    name.className =
+                        "fund-name";
+
+                    name.textContent =
+                        fund.scheme_name;
+
+
+                    const code =
+                        document.createElement("div");
+
+                    code.className =
+                        "fund-code";
+
+                    code.textContent =
+                        "Scheme Code: " +
+                        fund.scheme_code;
+
+
+                    info.appendChild(name);
+                    info.appendChild(code);
+
+
+                    const button =
+                        document.createElement("button");
+
+                    button.type = "button";
+
+                    button.className =
+                        "select-fund-btn";
+
+                    button.textContent =
+                        "Select";
+
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            selectMutualFund(
+                                fund.scheme_name,
+                                fund.scheme_code
+                            );
+
+                        }
+                    );
+
+
+                    result.appendChild(info);
+                    result.appendChild(button);
+
+                    searchResults.appendChild(result);
+
+                });
+
+            } catch (error) {
+
+                console.error(error);
+
+                searchStatus.textContent =
+                    "Unable to search mutual funds. Please try again.";
+
+            }
+
+        }
+
+
+        // ----------------------------------------------------------
+        // SELECT MUTUAL FUND
+        // ----------------------------------------------------------
+
+        function selectMutualFund(
+            schemeName,
+            schemeCode
+        ) {
+
+            // Fill existing Investment Name field
+            const nameInput =
+                document.querySelector(
+                    'input[name="name"]'
+                );
+
+            nameInput.value =
+                schemeName;
+
+
+            // Store exact scheme code
+            schemeCodeInput.value =
+                schemeCode;
+
+
+            // Show selected fund
+            selectedFund.textContent =
+                "Selected: " +
+                schemeName +
+                " | Scheme Code: " +
+                schemeCode;
+
+            selectedFund.style.display =
+                "block";
+
+
+            // Clear search results
+            searchResults.innerHTML = "";
+
+            searchStatus.textContent =
+                "Mutual fund selected successfully.";
+
+        }
+
+
+        // ----------------------------------------------------------
+        // ENTER KEY SEARCH
+        // ----------------------------------------------------------
+
+        fundSearchInput.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    searchMutualFunds();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

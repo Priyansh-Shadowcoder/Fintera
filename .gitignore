@@ -1,0 +1,16 @@
+# Secrets and local configuration
+.env
+*.json
+!package.json
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local data and logs
+*.db
+*.sqlite3
+*.log
+.DS_Store
