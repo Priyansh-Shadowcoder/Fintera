@@ -1,5 +1,5 @@
 from flask import session
-from flask import Flask, render_template, request, redirect, url_for, flash, make_response, jsonify
+from flask import Flask, render_template, request, redirect, url_for, flash, make_response, jsonify, send_from_directory
 from datetime import datetime, timezone
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 import google.cloud.firestore
@@ -6010,6 +6010,12 @@ def mutual_fund_search_api():
     results = search_mutual_funds(query)
 
     return jsonify(results)
+
+from flask import send_from_directory
+
+@app.route("/service-worker.js")
+def service_worker():
+    return send_from_directory("static", "service-worker.js", mimetype="application/javascript")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)), debug=False)
