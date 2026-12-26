@@ -6017,5 +6017,57 @@ from flask import send_from_directory
 def service_worker():
     return send_from_directory("static", "service-worker.js", mimetype="application/javascript")
 
+
+@app.route('/api/mobile/login', methods=['POST'])
+def mobile_login():
+    if not db:
+        return jsonify({'error': 'Database connection error.'}), 500
+    data = request.get_json() or {}
+    user_id = (data.get('user_id') or '').strip()
+    password = data.get('password') or ''
+
+    if not user_id or not password:
+        return jsonify({'error': 'Both UserID and password are required.'}), 400
+
+    doc = db.collection('users').document(user_id).get()
+    if not doc.exists:
+        return jsonify({'error': 'Invalid UserID or password.'}), 401
+
+    user_data = doc.to_dict()
+    if not check_password_hash(user_data.get('Password', ''), password):
+        return jsonify({'error': 'Invalid UserID or password.'}), 401
+
+    return jsonify({
+        'user_id': doc.id,
+        'email': user_data.get('Email', ''),
+        'contact': user_data.get('Contact', '')
+    }), 200
+
+
+@app.route('/api/mobile/register', methods=['POST'])
+def mobile_register():
+    if not db:
+        return jsonify({'error': 'Database connection error.'}), 500
+    data = request.get_json() or {}
+    user_id = (data.get('user_id') or '').strip()
+    password = data.get('password') or ''
+    contact = (data.get('contact') or '').strip()
+    email = (data.get('email') or '').strip()
+
+    if not all([user_id, password, contact, email]):
+        return jsonify({'error': 'All fields are required.'}), 400
+
+    doc_ref = db.collection('users').document(user_id)
+    if doc_ref.get().exists:
+        return jsonify({'error': 'UserID already taken.'}), 409
+
+    doc_ref.set({
+        'UserID': user_id,
+        'Password': generate_password_hash(password, method='pbkdf2:sha256'),
+        'Contact': contact,
+        'Email': email,
+        'date_created': datetime.now(timezone.utc)
+    })
+    return jsonify({'user_id': user_id, 'email': email, 'contact': contact}), 201
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)), debug=False)
